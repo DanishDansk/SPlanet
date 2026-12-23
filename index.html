@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-name="toy-box">
+<head>
+<meta charset="utf-8">
+<!-- Only files from this site may run or load. Anything else is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Splanet</title>
+<meta name="claude:search" content="Splanet is an original 3D arcade game about slicing tiny planets along their rings to see the layers inside. It has supernovas, black holes, pulsars, wormholes and spaceships, three-ringed boss planets, a 60-second Lightspeed mode scored with real relativity, a journal of true space facts, missions, thirty hidden surprises and eight themes, from realistic planets to batik.">
+<meta name="description" content="Slice tiny planets along their rings and find what is hiding inside.">
+<meta name="theme-color" content="#ffd04f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="load">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-dust" viewBox="0 0 24 24"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z" fill="currentColor" stroke="none"/></symbol></svg>
+<canvas id="view" aria-label="3D game view"></canvas>
+<canvas id="trail" aria-hidden="true"></canvas>
+<div id="dim" aria-hidden="true"></div>
+
+<div id="hud">
+  <div class="tally"><strong id="score">0</strong><span id="times"></span></div>
+  <div class="mid">
+    <div id="light" role="meter" aria-label="Light left" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><div><i id="fill"></i></div><b id="speed"></b></div>
+    <div id="powers"></div>
+  </div>
+  <button id="pause-button" class="round" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+</div>
+<p id="hint"></p>
+<div id="boss-bar"><b></b><div><i></i></div></div>
+<p id="zone" aria-live="polite"></p>
+<div id="found" aria-live="polite"><b></b><span></span></div>
+<div id="toast" aria-live="polite"></div>
+<div id="pops" aria-hidden="true"></div>
+
+<main id="menu" class="screen">
+  <div class="title"><h1>Splanet</h1><p>Slice tiny planets. See what’s inside.</p></div>
+  <div class="stack">
+    <button id="play" class="big">Play</button>
+    <div class="row modes"><button id="dash">Lightspeed<small id="dash-note"></small></button><button id="daily">Daily run<small id="daily-note"></small></button><button id="daydream">Daydream<small>No losing</small></button></div>
+    <div class="row more"><button id="open-guide">How to play</button><button id="open-missions">Missions</button><button id="open-album">Album</button><button id="open-styles">Styles</button><button id="open-settings">Settings</button></div>
+    <p id="best"></p>
+  </div>
+</main>
+
+<section id="guide" class="screen sheet" aria-labelledby="guide-title"><div class="card wide">
+  <header><h2 id="guide-title">How to play</h2><button class="round back" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+  <div id="guide-tabs" class="tabs" role="group" aria-label="What to learn about"><button data-tab="basics">Basics</button><button data-tab="slash">Slash</button><button data-tab="avoid">Don’t slash</button><button data-tab="events">Space events</button></div>
+  <ul id="guide-list"></ul><div id="guide-modes"></div>
+</div></section>
+
+<section id="missions" class="screen sheet" aria-labelledby="missions-title"><div class="card">
+  <header><h2 id="missions-title">Missions</h2><button class="round back" aria-label="Back to menu"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+  <p>Finish a mission to earn stardust. A new one takes its place after the run.</p><ul id="mission-list" class="goals"></ul>
+</div></section>
+
+<section id="album" class="screen sheet" aria-labelledby="album-title"><div class="card wide">
+  <header><h2 id="album-title">Album</h2><button class="round back" aria-label="Back to menu"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+  <div id="album-tabs" class="tabs" role="group" aria-label="What to look at"><button data-tab="finds">Surprises</button><button data-tab="journal">Space journal</button></div>
+  <p id="album-note"></p><ul id="finds"></ul><ul id="journal"></ul>
+</div></section>
+
+<section id="styles" class="screen sheet" aria-labelledby="styles-title"><div class="card wide">
+  <header><h2 id="styles-title">Styles</h2><span class="dust"><svg aria-hidden="true"><use href="#i-dust"/></svg><span id="dust"></span></span><button class="round back" aria-label="Back to menu"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+  <div id="tabs" class="tabs" role="group" aria-label="What to change"><button data-tab="themes">Themes</button><button data-tab="trails">Trails</button><button data-tab="rings">Rings</button></div>
+  <ul id="goods"></ul>
+</div></section>
+
+<section id="settings" class="screen sheet" aria-labelledby="settings-title"><div class="card">
+  <header><h2 id="settings-title">Settings</h2><button class="round back" aria-label="Back to menu"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+  <label>Music<input type="checkbox" role="switch" id="set-music"></label>
+  <label>Sounds<input type="checkbox" role="switch" id="set-sound"></label>
+  <label><span>Calm effects<small>No flashes, shaking or slow motion</small></span><input type="checkbox" role="switch" id="set-calm"></label>
+  <div class="backup"><h3>Move your progress</h3><p>Copy your backup code, then paste it into Splanet on another device. Keep it to yourself: anyone can use it.</p>
+    <button id="copy-code">Copy backup code</button>
+    <input id="code" type="text" placeholder="Paste a backup code" aria-label="Backup code" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2000"><button id="use-code">Restore from code</button><p id="code-note" role="status"></p></div>
+  <button id="reset">Erase progress</button>
+</div></section>
+
+<section id="pause" class="screen sheet" aria-labelledby="pause-title"><div class="card small">
+  <h2 id="pause-title">Paused</h2>
+  <button id="resume" class="big">Resume</button><button id="pause-guide">How to play</button><button id="restart">Start over</button><button id="quit">Main menu</button>
+  <ul id="pause-goals" class="goals"></ul>
+</div></section>
+
+<section id="over" class="screen sheet" aria-labelledby="over-title"><div class="card small">
+  <h2 id="over-title">Lights out</h2>
+  <p id="final"></p><p id="record"></p>
+  <p id="earned"><svg aria-hidden="true"><use href="#i-dust"/></svg><span></span></p>
+  <dl id="facts"></dl>
+  <p id="s-note"></p><p id="s-finds"></p>
+  <button id="again" class="big">Play again</button><button id="copy">Copy result</button><button id="to-menu">Main menu</button>
+</div></section>
+
+<div id="load" class="screen"><h1>Splanet</h1><div class="bar"><i id="load-fill"></i></div><p id="load-text">Building planets</p></div>
+<div id="flash" aria-hidden="true"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

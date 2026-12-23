@@ -1,0 +1,12 @@
+/* Lettering, served from this folder. Each font keeps its own open licence; see THIRD-PARTY.md. */
+@font-face{font-family:'Chango';font-weight:400;font-display:swap;src:url(../fonts/chango-400.woff2) format('woff2')}
+@font-face{font-family:'Rubik Mono One';font-weight:400;font-display:swap;src:url(../fonts/rubik-mono-one-400.woff2) format('woff2')}
+@font-face{font-family:'Unbounded';font-weight:700;font-display:swap;src:url(../fonts/unbounded-700.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:500;font-display:swap;src:url(../fonts/figtree-500.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:700;font-display:swap;src:url(../fonts/figtree-700.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:800;font-display:swap;src:url(../fonts/figtree-800.woff2) format('woff2')}
+@font-face{font-family:'Michroma';font-weight:400;font-display:swap;src:url(../fonts/michroma-400.woff2) format('woff2')}
+@font-face{font-family:'Londrina Solid';font-weight:900;font-display:swap;src:url(../fonts/londrina-solid-900.woff2) format('woff2')}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(../fonts/baloo-2-800.woff2) format('woff2')}
+@font-face{font-family:'Chewy';font-weight:400;font-display:swap;src:url(../fonts/chewy-400.woff2) format('woff2')}
+@font-face{font-family:'Berkshire Swash';font-weight:400;font-display:swap;src:url(../fonts/berkshire-swash-400.woff2) format('woff2')}
